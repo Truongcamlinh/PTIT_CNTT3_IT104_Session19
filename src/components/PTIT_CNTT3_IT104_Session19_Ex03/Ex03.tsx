@@ -1,20 +1,20 @@
 import React, { useRef, useState } from "react";
 
 export default function Ex02() {
-  const [state, setState] = useState("");
-  const countRender = useRef(0);
-  countRender.current += 1;
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setState(e.target.value);
-  };
+ const [value, setValue] = useState("");
+  const renderCount = useRef(0);
+  renderCount.current += 1;
 
   return (
-      <div>
-          console.log({state};)
-      <p>Component Render Counter</p>
-      <label>Input: </label>
-      <input type="text" onChange={handleChange} />
-      <p>Component đã render: {countRender.current} lần</p>
+    <div>
+      <h2>Render Counter</h2>
+      <input
+        type="text"
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        placeholder="Nhập gì đó..."
+      />
+      <p>Số lần render: {renderCount.current}</p>
     </div>
   );
 }

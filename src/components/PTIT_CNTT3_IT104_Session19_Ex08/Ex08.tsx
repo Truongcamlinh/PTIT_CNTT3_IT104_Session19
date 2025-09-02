@@ -1,63 +1,80 @@
 import React from 'react'
-type state = {
+type State = {
     loading: boolean;
     success: boolean;
-    error: string | null;
-}
+    error: string;
+};
 type Action =
-    | { type: "loading" }
-    | { type: "success" }
-    | { type: "error"; payload: string }
+    | { type: "LOGIN_START" }
+    | { type: "LOGIN_SUCCESS" }
+    | { type: "LOGIN_ERROR"; payload: string };
 
-const reducer = (state: { loading: boolean; error: string | null }, action: Action) => {
+const reducer = (state: State, action: Action): State => {
     switch (action.type) {
-        case "loading":
-            return { loading: true, success: false, error: null };
-        case "success":
-            return { loading: false, success: true, error: null };
-        case "error":
+        case "LOGIN_START":
+            return { loading: true, success: false, error: "" };
+        case "LOGIN_SUCCESS":
+            return { loading: false, success: true, error: "" };
+        case "LOGIN_ERROR":
             return { loading: false, success: false, error: action.payload };
+        default:
+            return state;
     }
-}
+};
 function Ex08() {
     const [username, setUsername] = React.useState("");
     const [password, setPassword] = React.useState("");
+
     const [state, dispatch] = React.useReducer(reducer, {
         loading: false,
         success: false,
-        error: null
+        error: "",
     });
 
     const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        dispatch({ type: "loading" });
+        dispatch({ type: "LOGIN_START" });
         setTimeout(() => {
-            if (username === "admin" && password === "123456") {
-                dispatch({ type: "success" });
+            if (username === "admin" && password === "123") {
+                dispatch({ type: "LOGIN_SUCCESS" });
             } else {
-                dispatch({ type: "error", payload: "Tên đăng nhập hoặc mật khẩu không đúng" });
+                dispatch({ type: "LOGIN_ERROR", payload: "Đăng nhập thất bại" });
             }
-        }, 1000);
-    }
+        }, 1500);
+    };
 
     return (
         <div>
-            <h2>Đăng Nhập</h2>
-            <form action="" onSubmit={handleSubmit}>
-                <label htmlFor="" >
-                    <input type="text" name="name" id="" placeholder="Nhập tên..." onChange={(e) => setUsername(e.target.value)} />
-                </label><br />
-                <label htmlFor="">
-                    <input type="password" name="password" id="" placeholder="Nhập mật khẩu..." onChange={(e) => setPassword(e.target.value)} />
-                </label><br />
-                <button type="submit" disabled={state.loading}>
-                    {state.loading ? "Đang đăng nhập" : "Đăng nhập"}</button>
+            <h2>Đăng nhập</h2>
+            <form onSubmit={handleSubmit}>
+                <div style={{ marginBottom: "1rem" }}>
+                    <label>Username:</label>
+                    <input
+                        type="text"
+                        value={username}
+                        onChange={(e) => setUsername(e.target.value)}
+                    />
+                </div>
 
+                <div style={{ marginBottom: "1rem" }}>
+                    <label>Password:</label>
+                    <input
+                        type="password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                    />
+                </div>
+                <button
+                    type="submit"
+                    disabled={state.loading}
+                >
+                    {state.loading ? "Đang đăng nhập..." : "Đăng nhập"}
+                </button>
             </form>
-            {state.error && <p style={{ color: "red" }}>{state.error}</p>}
-            {state.success && <p style={{ color: "green" }}>Đăng nhập thành công!</p>}
+            {state.error && <p>{state.error}</p>}
+            {state.success && <p>Đăng nhập thành công!</p>}
         </div>
-    )
+    );
 }
 
 export default Ex08

@@ -6,7 +6,6 @@ import Ex05 from './components/PTIT_CNTT3_IT104_Session19_Ex05/Ex05'
 import Ex06 from './components/PTIT_CNTT3_IT104_Session19_Ex06/Ex06'
 import Ex07 from './components/PTIT_CNTT3_IT104_Session19_Ex07/Ex07'
 import Ex08 from './components/PTIT_CNTT3_IT104_Session19_Ex08/Ex08'
-import Ex10 from './components/PTIT_CNTT3_IT104_Session19_Ex10/Ex10'
 function App() {
   return (
     <div>
@@ -17,7 +16,6 @@ function App() {
       {/* <Ex06/> */}
       {/* <Ex07 /> */}
       {/* <Ex08 /> */}
-      <Ex10/>
     
     </div>
   )

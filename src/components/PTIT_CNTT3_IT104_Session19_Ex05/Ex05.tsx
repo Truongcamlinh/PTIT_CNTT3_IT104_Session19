@@ -1,23 +1,29 @@
-import React from 'react'
+import React, { useState } from "react";
 
-const Quotes = [
-  "Học, học nữa, học mãi.",
-  "Thất bại là mẹ thành công.",
-  "Không gì là không thể.",
-  "Kiến tha lâu đầy tổ.",
-  "Muốn đi nhanh hãy đi một mình, muốn đi xa hãy đi cùng nhau."
-]
-function Ex05() {
-    const [quote, setQuote] = React.useState(Quotes[0]);
+export default function RandomQuote() {
+  const quotes = [
+    "Học, học nữa, học mãi.",
+    "Thất bại là mẹ thành công.",
+    "Không gì là không thể.",
+    "Kiến tha lâu đầy tổ.",
+    "Muốn đi nhanh hãy đi một mình, muốn đi xa hãy đi cùng nhau."
+  ];
+
+  const [quote, setQuote] = useState(quotes[0]);
+  const getRandomQuote = () => {
+    const randomIndex = Math.floor(Math.random() * quotes.length);
+    setQuote(quotes[randomIndex]);
+  };
+
   return (
     <div>
-      <p>{quote}</p>
-      <button onClick={() => {
-        const randomIndex = Math.floor(Math.random() * Quotes.length);
-        setQuote(Quotes[randomIndex]);
-      }}>Thay đổi câu nói</button>
+      <h2>Câu nói hôm nay</h2>
+      <p>
+        "{quote}"
+      </p>
+      <button onClick={getRandomQuote}>
+        Lấy câu nói mới
+      </button>
     </div>
-  )
+  );
 }
-
-export default Ex05

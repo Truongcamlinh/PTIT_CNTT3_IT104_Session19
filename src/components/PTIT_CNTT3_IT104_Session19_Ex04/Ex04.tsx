@@ -5,70 +5,83 @@ const emailRegex = /^[\w.%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 function Ex04() {
     const [name, setName] = React.useState("");
     const [email, setEmail] = React.useState("");
-    const [nameError, setNameError] = React.useState("");
-    const [emailError, setEmailError] = React.useState("");
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const { name, value } = e.target;
+    const [errors, setErrors] = React.useState({ name: "", email: "" });
 
-        if (name === "name") {
-            setName(value);
-            if (value.trim() === "") {
-                setNameError("Trường này là bắt buộc");
-            } else {
-                setNameError("");
-            }
-        }
-
-        if (name === "email") {
-            setEmail(value);    
-            if (value.trim() === "") {
-                setEmailError("Trường này là bắt buộc");
-            } else if (!emailRegex.test(value)) {
-                setEmailError("Email không hợp lệ");
-            } else {
-                setEmailError("");
-            }
-        }
+    const validateName = (value: string) => {
+        if (!value.trim()) return "Trường này là bắt buộc";
+        return "";
     };
+
+    const validateEmail = (value: string) => {
+        if (!value.trim()) return "Trường này là bắt buộc";
+        if (!emailRegex.test(value)) return "Email không hợp lệ";
+        return "";
+    };
+
+    const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const value = e.target.value;
+        setName(value);
+        setErrors((prev) => ({ ...prev, name: validateName(value) }));
+    };
+
+    const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const value = e.target.value;
+        setEmail(value);
+        setErrors((prev) => ({ ...prev, email: validateEmail(value) }));
+    };
+
     const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        if (name.trim() === "") {
-            setNameError("Trường này là bắt buộc");
-        }
+        const nameError = validateName(name);
+        const emailError = validateEmail(email);
 
-        if (email.trim() === "") {
-            setEmailError("Trường này là bắt buộc");
-        } else if (!emailRegex.test(email)) {
-            setEmailError("Email không hợp lệ");
-        }
+        setErrors({ name: nameError, email: emailError });
 
-        if (nameError || emailError) {
-            return;
+        if (!nameError && !emailError) {
+            alert("Gửi thành công!");
         }
-        alert("Đăng ký thành công")
+    };
 
-    }
-    const disabled = !name.trim() || !email.trim() || !!nameError || !!emailError;
+    const isDisabled = errors.name !== "" || errors.email !== "" || !name || !email;
 
     return (
-        <div>
-            <h2>Đăng ký thông tin</h2>
+        <div style={{ fontFamily: "Arial", padding: "20px" }}>
+            <h2>Form Đăng Ký</h2>
             <form onSubmit={handleSubmit}>
-                <label htmlFor="name">Họ và tên:</label>
-                <input type="text" id="name" name="name" placeholder='Nhập họ tên...' value={name} onChange={handleChange} />
-                <br />
-                {nameError && <p style={{ color: 'red' }}>{nameError}</p>}
+                <div>
+                    <label htmlFor="name">Họ tên:</label><br />
+                    <input
+                        type="text"
+                        id="name"
+                        value={name}
+                        onChange={handleNameChange}
+                        placeholder="Nhập họ tên..."
+                    />
+                    {errors.name && <p style={{ color: "red" }}>{errors.name}</p>}
+                </div>
 
-                <label htmlFor="email">Email:</label>
-                <input type="email" id="email" name="email" placeholder='example@gmail.com' value={email} onChange={handleChange} />
-                <br />
-                {emailError && <p style={{ color: 'red' }}>{emailError}</p>}
+                <div style={{ marginTop: "10px" }}>
+                    <label htmlFor="email">Email:</label><br />
+                    <input
+                        type="email"
+                        id="email"
+                        value={email}
+                        onChange={handleEmailChange}
+                        placeholder="example@gmail.com"
+                    />
+                    {errors.email && <p style={{ color: "red" }}>{errors.email}</p>}
+                </div>
 
-                <br />
-                <button type="submit" disabled={disabled}>Gửi</button>
+                <button
+                    type="submit"
+                    disabled={isDisabled}
+                    style={{ marginTop: "15px", padding: "8px 16px" }}
+                >
+                    Gửi
+                </button>
             </form>
         </div>
-    )
+    );
 }
 
 export default Ex04
